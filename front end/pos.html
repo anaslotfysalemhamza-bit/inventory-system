@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>عطارة الصالح - نظام الكاشير الاحترافي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4361ee;
+            border-radius: 10px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #4cc9f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .close-sidebar {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .close-sidebar:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .sidebar-nav {
+            padding: 20px 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 18px;
+            margin: 6px 0;
+            border-radius: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #4361ee, transparent);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-item:hover::before,
+        .nav-item.active::before {
+            width: 100%;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 18px;
+        }
+
+        .nav-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: white;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 14px;
+            color: #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .pos-main {
+            flex: 1;
+            margin-right: 280px;
+            min-height: 100vh;
+            padding: 20px;
+            transition: margin-right 0.3s ease;
+        }
+
+        /* ========== TOP BAR ========== */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #1f2937;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .menu-toggle:hover {
+            background: #f3f4f6;
+            transform: rotate(90deg);
+        }
+
+        .pos-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .pos-header h2 {
+            font-size: 18px;
+            color: #1f2937;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info span {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .user-info i {
+            font-size: 32px;
+            color: #4361ee;
+        }
+
+        .date-time {
+            font-size: 12px;
+            color: #6b7280;
+            background: #f3f4f6;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* ========== INVOICE CONTAINER ========== */
+        .invoice-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        /* ========== ADD PRODUCT PANEL ========== */
+        .add-product-panel {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+        }
+
+        .code-card {
+            background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-right: 4px solid #4361ee;
+        }
+
+        .code-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4361ee;
+            margin-bottom: 10px;
+        }
+
+        .code-input-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .code-input-group input {
+            flex: 2;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 2px;
+            background: white;
+            color: #1f2937;
+            transition: all 0.3s;
+        }
+
+        .code-input-group input:focus {
+            border-color: #4361ee;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .code-input-group button {
+            flex: 1;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 16px 25px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .code-input-group button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+        }
+
+        .search-section {
+            margin-bottom: 20px;
+        }
+
+        .search-section label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .search-wrapper input:focus {
+            border-color: #4361ee;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .price-qty-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .price-qty-row .input-field {
+            flex: 1;
+        }
+
+        .input-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .input-field input:focus {
+            border-color: #4361ee;
+            outline: none;
+        }
+
+        .products-section h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .product-item {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 14px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+        }
+
+        .product-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #4361ee;
+            background: white;
+        }
+
+        .product-code-badge {
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: 800;
+            color: #4361ee;
+            background: #e0e7ff;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            color: #10b981;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .product-stock {
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .product-stock.low {
+            color: #ef4444;
+            font-weight: 700;
+        }
+
+        /* ========== CART PANEL ========== */
+        .cart-panel {
+            flex: 1.3;
+            min-width: 420px;
+        }
+
+        .cart-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 20px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .cart-header h3 i {
+            margin-left: 10px;
+        }
+
+        .clear-cart-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .clear-cart-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .cart-items-list {
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.2s;
+        }
+
+        .cart-row:hover {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px 10px;
+            margin: 0 -10px;
+        }
+
+        .cart-product-info {
+            flex: 2;
+        }
+
+        .cart-product-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .cart-product-code {
+            font-size: 11px;
+            color: #6b7280;
+            font-family: monospace;
+        }
+
+        .cart-qty-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 15px;
+        }
+
+        .cart-qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: none;
+            cursor: pointer;
+            font-weight: 800;
+            transition: all 0.2s;
+        }
+
+        .cart-qty-btn:hover {
+            background: #e2e8f0;
+            transform: scale(1.05);
+        }
+
+        .cart-qty-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .cart-price {
+            font-weight: 800;
+            color: #4361ee;
+            min-width: 90px;
+            text-align: left;
+        }
+
+        .cart-remove {
+            color: #ef4444;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .cart-remove:hover {
+            background: #fee2e2;
+            transform: scale(1.1);
+        }
+
+        .cart-footer {
+            padding: 20px 25px;
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #1f2937;
+        }
+
+        .total-grand {
+            font-size: 24px;
+            font-weight: 800;
+            color: #4361ee;
+            border-top: 2px solid #e5e7eb;
+            padding-top: 15px;
+            margin-top: 8px;
+        }
+
+        .discount-area {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .discount-area input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .payment-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #1f2937;
+        }
+
+        .payment-btn.active {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            border-color: #4361ee;
+            color: white;
+        }
+
+        .payment-btn.cash.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-color: #10b981;
+        }
+
+        .payment-btn.visa.active {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            border-color: #4361ee;
+        }
+
+        .payment-btn.bank.active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-color: #f59e0b;
+        }
+
+        .payment-input-row {
+            display: flex;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .payment-input-row input {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            font-size: 16px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .change-box {
+            text-align: center;
+            padding: 14px;
+            background: #d1fae5;
+            border-radius: 16px;
+            color: #10b981;
+            font-weight: 800;
+            font-size: 18px;
+            margin: 15px 0;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .recent-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-top: 20px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .recent-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1f2937;
+        }
+
+        .invoice-buttons-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .invoice-chip {
+            background: #f1f5f9;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .invoice-chip:hover {
+            background: #4361ee;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 14px 24px;
+            border-radius: 16px;
+            color: white;
+            font-weight: 500;
+            z-index: 10000;
+            animation: slideInRight 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-spinner {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .loading-spinner i {
+            font-size: 48px;
+            color: #4361ee;
+            animation: pulse 1s infinite;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .close-sidebar {
+                display: flex;
+            }
+
+            .pos-main {
+                margin-right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .invoice-container {
+                flex-direction: column;
+            }
+
+            .cart-panel {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pos-main {
+                padding: 12px;
+            }
+
+            .code-input-group {
+                flex-direction: column;
+            }
+
+            .code-input-group input {
+                font-size: 20px;
+            }
+
+            .code-input-group button {
+                width: 100%;
+            }
+
+            .price-qty-row {
+                flex-direction: column;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cart-items-list {
+                max-height: 300px;
+            }
+
+            .cart-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"><i class="fas fa-spinner"></i>
+            <p>جاري تحميل نظام الكاشير...</p>
+        </div>
+    </div>
+
+    <div style="display: flex;">
+        <aside class="sidebar" id="sidebar"></aside>
+        <main class="pos-main">
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="pos-header">
+                <h2><i class="fas fa-cash-register"></i> نظام الكاشير - عطارة الصالح</h2>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName"></span>
+                    <div class="date-time" id="currentDateTime"></div>
+                </div>
+            </div>
+
+            <div class="invoice-container">
+                <div class="add-product-panel">
+                    <div class="code-card">
+                        <label><i class="fas fa-qrcode"></i> إضافة منتج بالكود</label>
+                        <div class="code-input-group">
+                            <input type="text" id="productCodeInput" placeholder="أدخل كود المنتج" autocomplete="off">
+                            <button onclick="addProductByCode()"><i class="fas fa-plus-circle"></i> إضافة</button>
+                        </div>
+                    </div>
+
+                    <div class="search-section">
+                        <label><i class="fas fa-search"></i> بحث بالاسم</label>
+                        <div class="search-wrapper">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="ابحث باسم المنتج...">
+                        </div>
+                    </div>
+
+                    <div class="price-qty-row">
+                        <div class="input-field">
+                            <label><i class="fas fa-tag"></i> سعر خاص</label>
+                            <input type="number" id="customPrice" placeholder="سعر مخصص">
+                        </div>
+                        <div class="input-field">
+                            <label><i class="fas fa-cubes"></i> الكمية</label>
+                            <input type="number" id="customQty" value="1">
+                        </div>
+                    </div>
+
+                    <div class="products-section">
+                        <h4><i class="fas fa-fire"></i> المنتجات السريعة</h4>
+                        <div class="products-grid" id="quickProducts"></div>
+                    </div>
+                </div>
+
+                <div class="cart-panel">
+                    <div class="cart-card">
+                        <div class="cart-header">
+                            <h3><i class="fas fa-receipt"></i> فاتورة البيع</h3>
+                            <button class="clear-cart-btn" onclick="clearCart()"><i class="fas fa-trash-alt"></i> مسح
+                                الكل</button>
+                        </div>
+                        <div class="cart-items-list" id="cartItems">
+                            <div style="text-align: center; padding: 50px; color: #9ca3af;"><i
+                                    class="fas fa-cart-shopping"
+                                    style="font-size: 48px; margin-bottom: 15px; opacity: 0.5;"></i>
+                                <p>السلة فارغة</p>
+                            </div>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="total-line"><span>المجموع</span><strong id="subtotal">0 ج.م</strong></div>
+                            <div class="total-line" id="wholesaleRow" style="display: none;"><span>خصم الجملة
+                                    (10%)</span><strong id="wholesaleDiscountValue">0 ج.م</strong></div>
+                            <div class="discount-area"><span><i class="fas fa-percent"></i> خصم إضافي</span><input
+                                    type="number" id="discount" value="0" placeholder="0"><span>ج.م</span></div>
+                            <div class="total-line total-grand"><span>الإجمالي</span><strong id="grandTotal">0
+                                    ج.م</strong></div>
+
+                            <div class="payment-buttons">
+                                <button class="payment-btn cash active" onclick="setPaymentMethodUI('cash')"><i
+                                        class="fas fa-money-bill-wave"></i> كاش</button>
+                                <button class="payment-btn visa" onclick="setPaymentMethodUI('visa')"><i
+                                        class="fab fa-cc-visa"></i> فيزا</button>
+                                <button class="payment-btn bank" onclick="setPaymentMethodUI('bank')"><i
+                                        class="fas fa-university"></i> تحويل</button>
+                            </div>
+
+                            <div class="payment-input-row">
+                                <input type="number" id="paidAmount" placeholder="المبلغ المدفوع">
+                                <input type="text" id="transactionNumber" placeholder="رقم العملية"
+                                    style="display: none;">
+                            </div>
+                            <div class="change-box" id="changeAmount">💰 الباقي: 0 ج.م</div>
+                            <button class="checkout-btn" onclick="checkout()"><i class="fas fa-check-circle"></i> إتمام
+                                البيع</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-card">
+                <h4><i class="fas fa-history"></i> آخر الفواتير</h4>
+                <div class="invoice-buttons-list" id="recentInvoices"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let currentUser = null;
+        let saleItems = [];
+        let allProducts = [];
+        let currentPaymentMethod = 'cash';
+        let currentSaleType = 'retail';
+
+        async function fetchProducts() { try { const res = await fetch(`${API_URL}/products`); const data = await res.json(); return data.success ? data.data : []; } catch (e) { return []; } }
+        async function fetchStock() { try { const res = await fetch(`${API_URL}/stock`); const data = await res.json(); return data.success ? data.data : []; } catch (e) { return []; } }
+        async function saveSaleInvoice(invoice) { try { const res = await fetch(`${API_URL}/sales`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(invoice) }); return await res.json(); } catch (e) { return { success: false }; } }
+        async function fetchSaleInvoices() { try { const res = await fetch(`${API_URL}/sales`); const data = await res.json(); return data.success ? data.data : []; } catch (e) { return []; } }
+        async function getAvailableQuantity(productId) { const stock = await fetchStock(); const item = stock.find(s => s.productId == productId); return item ? item.quantity : 0; }
+
+        function showLoading(show) { document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none'; }
+        function showNotification(msg, type) { let n = document.createElement('div'); n.className = `notification ${type}`; n.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${msg}`; document.body.appendChild(n); setTimeout(() => n.remove(), 3000); }
+        function updateDateTime() { document.getElementById('currentDateTime').innerHTML = new Date().toLocaleString('ar-EG'); }
+        setInterval(updateDateTime, 1000); updateDateTime();
+
+        async function addProductByCode() {
+            const code = document.getElementById('productCodeInput').value.trim();
+            if (!code) { showNotification('أدخل كود المنتج أولاً', 'error'); return; }
+            const product = allProducts.find(p => p.code == code);
+            if (!product) { showNotification(`لا يوجد منتج بالكود ${code}`, 'error'); return; }
+            let available = await getAvailableQuantity(product.id);
+            if (available <= 0) { showNotification(`المنتج غير متوفر في المخزون`, 'error'); return; }
+            let price = parseFloat(document.getElementById('customPrice').value);
+            let qty = parseFloat(document.getElementById('customQty').value) || 1;
+            if (isNaN(price) || price <= 0) price = product.sellingPriceBefore || 0;
+            if (qty > available) { showNotification(`الكمية المطلوبة أكبر من المتاح (${available})`, 'error'); return; }
+            const existing = saleItems.find(i => i.productId == product.id);
+            if (existing) {
+                if (existing.quantity + qty > available) { showNotification(`لا يمكن إضافة ${qty} قطع، المتاح ${available - existing.quantity}`, 'error'); return; }
+                existing.quantity += qty;
+                existing.total = existing.quantity * existing.price;
+            } else {
+                saleItems.push({ productId: product.id, productName: product.name, productCode: product.code, quantity: qty, price: price, total: price * qty, originalPrice: product.sellingPriceBefore || 0 });
+            }
+            document.getElementById('productCodeInput').value = '';
+            document.getElementById('customPrice').value = '';
+            document.getElementById('customQty').value = '1';
+            document.getElementById('productCodeInput').focus();
+            renderCart();
+            updateTotals();
+            showNotification(`تم إضافة ${product.name}`, 'success');
+        }
+
+        function addToCart(productId, price, qty) {
+            const product = allProducts.find(p => p.id == productId);
+            if (!product) return;
+            const existing = saleItems.find(i => i.productId == productId);
+            if (existing) {
+                existing.quantity += qty;
+                existing.total = existing.quantity * existing.price;
+            } else {
+                saleItems.push({ productId: product.id, productName: product.name, productCode: product.code, quantity: qty, price: price, total: price * qty, originalPrice: product.sellingPriceBefore || 0 });
+            }
+            renderCart();
+            updateTotals();
+            showNotification(`تم إضافة ${product.name}`, 'success');
+        }
+
+        async function renderQuickProducts() {
+            const stockData = await fetchStock();
+            let html = '';
+            for (let p of allProducts.slice(0, 20)) {
+                let qty = 0;
+                for (let s of stockData) if (s.productId == p.id) qty += s.quantity;
+                let price = p.sellingPriceBefore || 0;
+                let stockClass = qty <= (p.minStock || 5) ? 'low' : '';
+                html += `<div class="product-item" onclick="prepareAddProduct(${p.id}, ${price})"><div class="product-code-badge">${p.code}</div><div class="product-name">${p.name}</div><div class="product-price">${price.toLocaleString()} ج.م</div><div class="product-stock ${stockClass}">المخزون: ${qty}</div></div>`;
+            }
+            document.getElementById('quickProducts').innerHTML = html || '<div style="text-align:center; padding:30px;">لا توجد منتجات</div>';
+        }
+
+        function prepareAddProduct(id, price) {
+            document.getElementById('customPrice').value = price;
+            document.getElementById('customQty').value = 1;
+            addToCart(id, price, 1);
+        }
+
+        function renderCart() {
+            if (saleItems.length === 0) {
+                document.getElementById('cartItems').innerHTML = `<div style="text-align: center; padding: 50px; color: #9ca3af;"><i class="fas fa-cart-shopping" style="font-size: 48px; margin-bottom: 15px; opacity: 0.5;"></i><p>السلة فارغة</p></div>`;
+                return;
+            }
+            let html = '';
+            for (let i = 0; i < saleItems.length; i++) {
+                let item = saleItems[i];
+                html += `<div class="cart-row"><div class="cart-product-info"><div class="cart-product-name">${item.productName}</div><div class="cart-product-code">كود: ${item.productCode}</div></div><div class="cart-qty-control"><button class="cart-qty-btn" onclick="updateQty(${i}, -1)">-</button><span class="cart-qty-value">${item.quantity}</span><button class="cart-qty-btn" onclick="updateQty(${i}, 1)">+</button></div><div class="cart-price">${item.total.toLocaleString()} ج.م</div><div class="cart-remove" onclick="removeFromCart(${i})"><i class="fas fa-trash-alt"></i></div></div>`;
+            }
+            document.getElementById('cartItems').innerHTML = html;
+        }
+
+        async function updateQty(index, delta) {
+            let newQty = saleItems[index].quantity + delta;
+            if (newQty < 1) { removeFromCart(index); return; }
+            if (delta > 0) {
+                let available = await getAvailableQuantity(saleItems[index].productId);
+                if (newQty > available) { showNotification('الكمية غير متوفرة', 'error'); return; }
+            }
+            saleItems[index].quantity = newQty;
+            saleItems[index].total = newQty * saleItems[index].price;
+            renderCart();
+            updateTotals();
+        }
+
+        function removeFromCart(index) { saleItems.splice(index, 1); renderCart(); updateTotals(); }
+        function clearCart() { if (confirm('هل تريد مسح كل المنتجات؟')) { saleItems = []; renderCart(); updateTotals(); document.getElementById('discount').value = '0'; document.getElementById('paidAmount').value = ''; showNotification('تم مسح الفاتورة', 'success'); } }
+
+        function updateTotals() {
+            let subtotal = saleItems.reduce((s, i) => s + i.total, 0);
+            let wholesale = (currentSaleType === 'wholesale') ? subtotal * 0.1 : 0;
+            let extra = parseFloat(document.getElementById('discount').value) || 0;
+            let grand = subtotal - wholesale - extra;
+            document.getElementById('subtotal').innerHTML = subtotal.toLocaleString() + ' ج.م';
+            document.getElementById('grandTotal').innerHTML = grand.toLocaleString() + ' ج.م';
+            if (currentSaleType === 'wholesale') { document.getElementById('wholesaleRow').style.display = 'flex'; document.getElementById('wholesaleDiscountValue').innerHTML = wholesale.toLocaleString() + ' ج.م'; }
+            else { document.getElementById('wholesaleRow').style.display = 'none'; }
+            let paid = parseFloat(document.getElementById('paidAmount').value) || 0;
+            let change = paid - grand;
+            let changeEl = document.getElementById('changeAmount');
+            changeEl.innerHTML = change >= 0 ? `💰 الباقي: ${change.toLocaleString()} ج.م` : `⚠️ المتبقي: ${Math.abs(change).toLocaleString()} ج.م`;
+            changeEl.style.background = change >= 0 ? '#d1fae5' : '#fee2e2';
+            changeEl.style.color = change >= 0 ? '#10b981' : '#ef4444';
+        }
+
+        function setPaymentMethodUI(method) {
+            currentPaymentMethod = method;
+            document.querySelectorAll('.payment-btn').forEach(btn => btn.classList.remove('active'));
+            if (method === 'cash') document.querySelector('.payment-btn.cash').classList.add('active');
+            if (method === 'visa') document.querySelector('.payment-btn.visa').classList.add('active');
+            if (method === 'bank') document.querySelector('.payment-btn.bank').classList.add('active');
+            const trans = document.getElementById('transactionNumber');
+            if (method === 'cash') { trans.style.display = 'none'; trans.value = ''; }
+            else { trans.style.display = 'block'; trans.placeholder = method === 'visa' ? 'رقم العملية' : 'رقم التحويل'; }
+        }
+
+        async function checkout() {
+            if (saleItems.length === 0) { showNotification('الفاتورة فارغة', 'error'); return; }
+            let subtotal = saleItems.reduce((s, i) => s + i.total, 0);
+            let wholesale = (currentSaleType === 'wholesale') ? subtotal * 0.1 : 0;
+            let extra = parseFloat(document.getElementById('discount').value) || 0;
+            let grand = subtotal - wholesale - extra;
+            let paid = parseFloat(document.getElementById('paidAmount').value) || 0;
+            if (paid < grand) { showNotification('المبلغ المدفوع أقل من الإجمالي', 'error'); return; }
+            let transNumber = '';
+            if (currentPaymentMethod !== 'cash') { transNumber = document.getElementById('transactionNumber').value; if (!transNumber) { showNotification('يرجى إدخال رقم العملية', 'error'); return; } }
+            let invNumber = 'INV-' + Date.now().toString().slice(-8);
+            let invoice = { invoiceNumber: invNumber, date: new Date().toISOString().slice(0, 10), customer: 'عميل نقدي', seller: currentUser.name, items: saleItems.map(i => ({ productId: i.productId, productName: i.productName, quantity: i.quantity, price: i.price })), subtotal, wholesaleDiscount: wholesale, extraDiscount: extra, total: grand, paid, paymentMethod: currentPaymentMethod === 'cash' ? 'كاش' : (currentPaymentMethod === 'visa' ? 'فيزا' : 'تحويل بنكي'), transactionNumber: transNumber };
+            let res = await saveSaleInvoice(invoice);
+            if (res.success) { showNotification('تم إتمام البيع بنجاح', 'success'); printInvoice(invoice); saleItems = []; renderCart(); updateTotals(); renderQuickProducts(); loadRecentInvoices(); document.getElementById('discount').value = '0'; document.getElementById('paidAmount').value = ''; }
+            else { showNotification('حدث خطأ في حفظ الفاتورة', 'error'); }
+        }
+
+        function printInvoice(inv) {
+            let w = window.open('', '_blank');
+            w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ${inv.invoiceNumber}</title><style>body{font-family:'Cairo',sans-serif;padding:20px;background:#fff;}.invoice{max-width:400px;margin:0 auto;}.header{text-align:center;border-bottom:2px solid #4361ee;padding-bottom:10px;margin-bottom:15px;}.header h1{color:#4361ee;}.info-row{display:flex;justify-content:space-between;margin:8px 0;}.items-table{width:100%;border-collapse:collapse;margin:15px 0;}.items-table th,.items-table td{padding:8px;text-align:center;border-bottom:1px solid #e5e7eb;}.total-row{display:flex;justify-content:space-between;margin:5px 0;}.grand-total{font-size:18px;font-weight:bold;color:#4361ee;border-top:1px solid #e5e7eb;padding-top:10px;margin-top:10px;}.thankyou{text-align:center;margin-top:20px;color:#10b981;}</style></head><body><div class="invoice"><div class="header"><h1>🧾 عطارة الصالح</h1><p>فاتورة بيع</p></div><div class="info-row"><span>رقم الفاتورة:</span><strong>${inv.invoiceNumber}</strong></div><div class="info-row"><span>التاريخ:</span><span>${inv.date}</span></div><div class="info-row"><span>البائع:</span><span>${inv.seller}</span></div><hr><table class="items-table"><thead><tr><th>المنتج</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>`);
+            for (let i of inv.items) w.document.write(`<tr><td>${i.productName}</td><td>${i.quantity}</td><td>${i.price.toLocaleString()}</td><td>${(i.quantity * i.price).toLocaleString()}</td></tr>`);
+            w.document.write(`</tbody></table><div class="total-row"><span>المجموع</span><span>${inv.subtotal.toLocaleString()} ج.م</span></div>`);
+            if (inv.wholesaleDiscount > 0) w.document.write(`<div class="total-row"><span>خصم الجملة</span><span>- ${inv.wholesaleDiscount.toLocaleString()} ج.م</span></div>`);
+            if (inv.extraDiscount > 0) w.document.write(`<div class="total-row"><span>خصم إضافي</span><span>- ${inv.extraDiscount.toLocaleString()} ج.م</span></div>`);
+            w.document.write(`<div class="total-row grand-total"><span>الإجمالي</span><span>${inv.total.toLocaleString()} ج.م</span></div><div class="info-row"><span>المدفوع</span><span>${inv.paid.toLocaleString()} ج.م</span></div><div class="info-row"><span>الباقي</span><span>${(inv.paid - inv.total).toLocaleString()} ج.م</span></div><div class="thankyou">شكراً لتسوقكم معنا 🤝</div><div style="font-size:10px; text-align:center; margin-top:15px;">تاريخ الطباعة: ${new Date().toLocaleString('ar-EG')}</div></div><script>window.onload=function(){window.print();setTimeout(function(){window.close();},500);};<\/script></body></html>`);
+            w.document.close();
+        }
+
+        async function loadRecentInvoices() {
+            let invs = await fetchSaleInvoices();
+            let recent = invs.slice(-5).reverse();
+            let html = '';
+            for (let i of recent) html += `<button class="invoice-chip" onclick="reprintInvoice('${i.invoiceNumber}')"><i class="fas fa-print"></i> ${i.invoiceNumber}</button>`;
+            document.getElementById('recentInvoices').innerHTML = html || '<span style="color:#6b7280;">لا توجد فواتير سابقة</span>';
+        }
+        async function reprintInvoice(num) { let res = await fetch(`${API_URL}/sales/${num}`); let data = await res.json(); if (data.success) printInvoice(data.data); else showNotification('لم يتم العثور على الفاتورة', 'error'); }
+
+        function initSidebar() {
+            let toggle = document.getElementById('menuToggle'), close = document.getElementById('closeSidebar'), sidebar = document.getElementById('sidebar');
+            if (toggle) toggle.onclick = () => sidebar.classList.add('open');
+            if (close) close.onclick = () => sidebar.classList.remove('open');
+            document.addEventListener('click', (e) => { if (window.innerWidth <= 992 && sidebar && !sidebar.contains(e.target) && toggle && !toggle.contains(e.target)) sidebar.classList.remove('open'); });
+        }
+        function logout() { localStorage.removeItem('currentUser'); window.location.href = 'login.html'; }
+
+        async function init() {
+            initSidebar();
+            currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'cashier')) { if (currentUser?.role === 'storekeeper') window.location.href = 'storekeeper.html'; else window.location.href = 'login.html'; return; }
+            document.getElementById('userName').innerText = currentUser.name;
+            showLoading(true);
+            allProducts = await fetchProducts();
+            await renderQuickProducts();
+            await loadRecentInvoices();
+            showLoading(false);
+            document.getElementById('productCodeInput').focus();
+            document.getElementById('discount').addEventListener('input', updateTotals);
+            document.getElementById('paidAmount').addEventListener('input', updateTotals);
+            document.getElementById('searchInput').addEventListener('input', async (e) => {
+                let term = e.target.value.toLowerCase();
+                if (!term) { await renderQuickProducts(); return; }
+                let filtered = allProducts.filter(p => p.name.toLowerCase().includes(term) || p.code.toLowerCase().includes(term));
+                let stockData = await fetchStock();
+                let html = '';
+                for (let p of filtered.slice(0, 20)) {
+                    let qty = 0;
+                    for (let s of stockData) if (s.productId == p.id) qty += s.quantity;
+                    html += `<div class="product-item" onclick="prepareAddProduct(${p.id}, ${p.sellingPriceBefore || 0})"><div class="product-code-badge">${p.code}</div><div class="product-name">${p.name}</div><div class="product-price">${(p.sellingPriceBefore || 0).toLocaleString()} ج.م</div><div class="product-stock">المخزون: ${qty}</div></div>`;
+                }
+                document.getElementById('quickProducts').innerHTML = html || '<div style="padding:30px; text-align:center;">لا توجد نتائج</div>';
+            });
+        }
+        init();
+    </script>
+    <script src="check-permission.js"></script>
+    <script src="sidebar.js"></script>
+</body>
+</html>
