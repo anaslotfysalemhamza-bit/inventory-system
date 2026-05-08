@@ -11,7 +11,7 @@ const db = mysql.createPool({
     host: 'inventory-db-anas-5e9b.k.aivencloud.com',
     port: 24706,
     user: 'avnadmin',
-    password: 'AVNS_bPvskC49QtvMtVX01e9',
+    password: process.env.DB_PASSWORD,
     database: 'defaultdb',
     ssl: { rejectUnauthorized: true }
 }).promise();
